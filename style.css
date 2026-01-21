@@ -1,0 +1,153 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0b0b12;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, #ff8edb, transparent 40%),
+    radial-gradient(circle at bottom right, #7a5cff, transparent 40%);
+  opacity: 0.35;
+  animation: aurora 12s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+@keyframes aurora {
+  from {
+    filter: hue-rotate(0deg);
+    transform: scale(1);
+  }
+  to {
+    filter: hue-rotate(20deg);
+    transform: scale(1.1);
+  }
+}
+
+
+.sakura-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.sakura {
+  position: absolute;
+  top: -10%;
+  background: radial-gradient(circle at 30% 30%, #ffd6ec, #ff9ed2);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  opacity: 0.8;
+  animation: fall linear infinite, sway ease-in-out infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 40px; }
+}
+
+
+.hero {
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  background: linear-gradient(90deg, #ff9de2, #b38cff);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: glow 4s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255,150,220,0.3);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(255,150,220,0.7);
+  }
+}
+
+.hero p {
+  margin-top: 1rem;
+  opacity: 0.85;
+}
+
+
+.section {
+  padding: 3rem 10%;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.section h2 {
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  cursor: default;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: float 6s ease-in-out infinite;
+}
+
+.card:nth-child(odd) {
+  animation-delay: 2s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(255,150,220,0.3);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  opacity: 0.6;
+}
